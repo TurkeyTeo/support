@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: #f8f9fa;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-question .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .faq-answer.show {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .contact-card a {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .quick-link {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .quick-link:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🛠️ Technical Support Center</h1>
+            <p>We're here to help you anytime</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- FAQ Section -->
+            <section>
+                <h2 class="section-title">📋 Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I reset my account password?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can reset your password by following these steps: 1) Click the "Forgot Password" link on the login page; 2) Enter your registered email address; 3) Check your inbox for the reset email and click the link; 4) Set your new password. If you still have issues, please contact our support team.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What operating systems are supported?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our software supports the following systems: Windows 10/11, macOS 12.0 and above, Ubuntu 20.04 and above, iOS 14.0 and above, Android 10.0 and above. Please ensure your system version meets the requirements.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I request a refund?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you're not satisfied with the product, you can request a refund within 30 days of purchase. Please submit a refund request through the contact form below, including your order number and reason for refund. We will process it within 3-5 business days.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I update to the latest version?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The software automatically checks for updates. You can also manually check: Open the app → Settings → About → Check for Updates. We recommend always using the latest version for the best experience and security.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What should I do if the app crashes or shows errors?</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Please try the following steps: 1) Restart the application; 2) Clear cache data; 3) Update to the latest version; 4) Restart your device. If the issue persists, please submit a bug report through the form below with screenshots and log files.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Methods -->
+            <section style="margin-top: 50px;">
+                <h2 class="section-title">📞 Contact Us</h2>
+                
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="icon">📧</div>
+                        <h3>Email Support</h3>
+                        <p>Response within 24 hours</p>
+                        <a href="mailto:790184017@qq.com">790184017@qq.com</a>
+                    </div>
+
+                    <!-- <div class="contact-card">
+                        <div class="icon">💬</div>
+                        <h3>Live Chat</h3>
+                        <p>Mon-Fri 9:00 AM - 6:00 PM</p>
+                        <a href="#" onclick="alert('Live chat is opening...')">Start Chat</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="icon">📱</div>
+                        <h3>Phone Support</h3>
+                        <p>Mon-Fri 9:00 AM - 6:00 PM</p>
+                        <a href="tel:+1-800-123-4567">+1-800-123-4567</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="icon">📚</div>
+                        <h3>Documentation</h3>
+                        <p>Detailed user guides</p>
+                        <a href="#">View Docs</a>
+                    </div> -->
+                </div>
+            </section>
+
+            <!-- Quick Links -->
+            <section style="margin-top: 50px;">
+                <h2 class="section-title">🔗 Quick Links</h2>
+                <div class="quick-links">
+                    <a href="#" class="quick-link">📖 User Manual</a>
+                    <a href="#" class="quick-link">🎥 Video Tutorials</a>
+                    <a href="#" class="quick-link">📝 Changelog</a>
+                    <a href="#" class="quick-link">🐛 Report a Bug</a>
+                    <a href="#" class="quick-link">💡 Feature Request</a>
+                    <a href="#" class="quick-link">🔐 Privacy Policy</a>
+                    <a href="#" class="quick-link">📄 Terms of Service</a>
+                </div>
+            </section>
+
+            <!-- Contact Form -->
+            <section style="margin-top: 50px;">
+                <h2 class="section-title">✉️ Submit a Ticket</h2>
+                
+                <form class="contact-form" id="supportForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Issue Type *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select issue type</option>
+                            <option value="account">Account Issue</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="billing">Billing/Payment</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Brief description of your issue">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Description *</label>
+                        <textarea id="message" name="message" required placeholder="Please describe your issue in detail, including steps to reproduce, error messages, etc..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Ticket</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Link Inc Technical Support Center | All Rights Reserved</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Business Hours: Monday - Friday, 9:00 AM - 6:00 PM (EST)</p>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">✅ Ticket submitted successfully! We'll get back to you soon.</div>
+
+    <script>
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isActive = element.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.classList.remove('active');
+                q.nextElementSibling.classList.remove('show');
+            });
+            
+            // Open current if not active
+            if (!isActive) {
+                element.classList.add('active');
+                answer.classList.add('show');
+            }
+        }
+
+        // Form Submit
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            document.getElementById('supportForm').reset();
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
