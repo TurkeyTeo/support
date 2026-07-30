@@ -50,7 +50,7 @@ permalink: /app-store/support/
 
 如果以上内容没有解决问题，请发送邮件，并尽量说明设备型号、iOS 版本、App 版本和问题发生步骤。
 
-支持邮箱：[turkeyteoxu@gmail.com](mailto:turkeyteoxu@gmail.com)
+支持邮箱：[link-kaola@qq.com](mailto:link-kaola@qq.com)
 
 开发者：Link
 

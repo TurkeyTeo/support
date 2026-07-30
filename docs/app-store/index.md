@@ -11,4 +11,4 @@ permalink: /app-store/
 - [隐私政策]({{ site.baseurl }}/app-store/privacy/)
 - [技术支持]({{ site.baseurl }}/app-store/support/)
 
-联系邮箱：[turkeyteoxu@gmail.com](mailto:turkeyteoxu@gmail.com)
+联系邮箱：[link-kaola@qq.com](mailto:link-kaola@qq.com)

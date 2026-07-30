@@ -112,4 +112,4 @@ Apple 可能依据你与 Apple 之间的约定处理 App Store 下载、购买�
 
 开发者：Link
 
-联系邮箱：[turkeyteoxu@gmail.com](mailto:turkeyteoxu@gmail.com)
+联系邮箱：[link-kaola@qq.com](mailto:link-kaola@qq.com)
